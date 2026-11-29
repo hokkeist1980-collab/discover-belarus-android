@@ -19,9 +19,19 @@ jobs:
           APP_VERSION="0.0.${GITHUB_RUN_NUMBER}"
           echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
           echo "APP_VERSION_CODE=${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
-          node -e "const fs=require('fs');const f='android/app/build.gradle';let s=fs.readFileSync(f,'utf8');s=s.replace(/versionCode\\s+\\d+/, 'versionCode ' + process.env.APP_VERSION_CODE);s=s.replace(/versionName\\s+\"[^\"]*\"/, 'versionName \"' + process.env.APP_VERSION + '\"');fs.writeFileSync(f,s);"
+          node -e "
+            const fs = require('fs');
+            const f = 'android/app/build.gradle';
+            let s = fs.readFileSync(f, 'utf8');
+            const code = process.env.APP_VERSION_CODE;
+            const ver = process.env.APP_VERSION;
+            s = s.replace(/versionCode\s+\d+/m, 'versionCode ' + code);
+            s = s.replace(/versionName\s+\"[^\"]*\"/m, 'versionName \"' + ver + '\"');
+            s = s.replace(/versionName\s+'[^']*'/m, \"versionName '\" + ver + \"'\");
+            fs.writeFileSync(f, s);
+          "
           echo "--- build.gradle version lines ---"
-          grep -n "versionCode\|versionName" android/app/build.gradle | head -5
+          grep -nE 'versionCode|versionName' android/app/build.gradle | head -5
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
