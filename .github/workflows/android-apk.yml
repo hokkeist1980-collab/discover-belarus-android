@@ -12,26 +12,13 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npx expo prebuild --platform android --no-install
-      - name: Set Android version from run number
+      - name: Set app version
         shell: bash
         run: |
           APP_VERSION="0.0.${GITHUB_RUN_NUMBER}"
           echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
-          echo "APP_VERSION_CODE=${GITHUB_RUN_NUMBER}" >> "$GITHUB_ENV"
-          node <<'NODE'
-          const fs = require('fs');
-          const f = 'android/app/build.gradle';
-          let s = fs.readFileSync(f, 'utf8');
-          const code = process.env.APP_VERSION_CODE;
-          const ver = process.env.APP_VERSION;
-          s = s.replace(/versionCode\s+\d+/g, 'versionCode ' + code);
-          s = s.replace(/versionName\s+"[^"]*"/g, 'versionName "' + ver + '"');
-          s = s.replace(/versionName\s+'[^']*'/g, "versionName '" + ver + "'");
-          fs.writeFileSync(f, s);
-          NODE
-          echo "--- build.gradle version lines ---"
-          grep -nE 'versionCode|versionName' android/app/build.gradle | head -5
+          node -e "const fs=require('fs');const p='app.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.expo.version=process.env.APP_VERSION;j.expo.android=j.expo.android||{};j.expo.android.versionCode=parseInt(process.env.GITHUB_RUN_NUMBER,10);fs.writeFileSync(p,JSON.stringify(j,null,2)+'\n');console.log(j.expo.version,j.expo.android.versionCode);"
+      - run: npx expo prebuild --platform android --no-install
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
