@@ -1,0 +1,16 @@
+﻿{
+  "name": "sand",
+  "description": "Warm palette sample",
+  "colors": {
+    "background": "#FAF7F1",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#F1E8D8",
+    "primary": "#8A5A2B",
+    "primaryText": "#FFFFFF",
+    "text": "#2E241A",
+    "mutedText": "#7A6B5D",
+    "border": "#E6DCCE",
+    "accent": "#EFE2CF",
+    "danger": "#C65348"
+  }
+}

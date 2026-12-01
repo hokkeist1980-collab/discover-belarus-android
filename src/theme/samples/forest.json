@@ -1,0 +1,16 @@
+﻿{
+  "name": "forest",
+  "description": "Default green travel palette",
+  "colors": {
+    "background": "#F4F6F1",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#EAF1E6",
+    "primary": "#1F5B3B",
+    "primaryText": "#FFFFFF",
+    "text": "#1B2B22",
+    "mutedText": "#66756A",
+    "border": "#DCE5D8",
+    "accent": "#DCE9DE",
+    "danger": "#C65348"
+  }
+}

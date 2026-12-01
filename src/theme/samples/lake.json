@@ -1,0 +1,16 @@
+﻿{
+  "name": "lake",
+  "description": "Blue palette sample",
+  "colors": {
+    "background": "#F2F7FA",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#E3EEF5",
+    "primary": "#1E5E7A",
+    "primaryText": "#FFFFFF",
+    "text": "#182A33",
+    "mutedText": "#607784",
+    "border": "#D4E3EC",
+    "accent": "#D7EAF3",
+    "danger": "#C65348"
+  }
+}
