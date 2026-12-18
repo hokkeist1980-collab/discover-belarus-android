@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
-import { commonStyles, theme } from "../../theme/theme";
+import { theme } from "../../theme/theme";
+import { paletteBlushSand as P } from "../../theme/colors";
 import { deleteProject, loadProjects } from "../../lib/projectsStorage";
 import { getRouteById } from "../../lib/routeMatching";
 import { formatDateRu } from "../../lib/date";
@@ -50,10 +51,10 @@ export default function ProjectsScreen() {
   };
 
   return (
-    <ScrollView style={commonStyles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <ScrollView style={styles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <Text style={styles.kicker}>МОИ ПУТЕШЕСТВИЯ</Text>
-      <Text style={commonStyles.title}>Проекты</Text>
-      <Text style={commonStyles.subtitle}>Сохранённые маршруты и прогресс по поездкам.</Text>
+      <Text style={styles.title}>Проекты</Text>
+      <Text style={styles.subtitle}>Сохранённые маршруты и прогресс по поездкам.</Text>
 
       {loading ? <Text style={styles.muted}>Загрузка...</Text> : null}
 
@@ -102,35 +103,38 @@ export default function ProjectsScreen() {
 }
 
 const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: P.background, paddingHorizontal: theme.spacing.md, paddingTop: theme.spacing.lg },
   content: { paddingBottom: 40 },
-  kicker: { color: theme.colors.primary, fontWeight: "800", fontSize: 12, letterSpacing: 1.5, marginBottom: 8 },
-  muted: { color: theme.colors.mutedText },
+  kicker: { color: P.primary, fontWeight: "800", fontSize: 12, letterSpacing: 1.5, marginBottom: 8 },
+  title: { fontSize: 30, fontWeight: "800", color: P.text, marginBottom: 6 },
+  subtitle: { fontSize: 15, color: P.mutedText, marginBottom: theme.spacing.lg, lineHeight: 21 },
+  muted: { color: P.mutedText },
   empty: {
-    backgroundColor: theme.colors.surface,
+    backgroundColor: P.surface,
     borderRadius: theme.radius.lg,
     padding: theme.spacing.lg,
     borderWidth: 1,
-    borderColor: theme.colors.border,
+    borderColor: P.border,
   },
-  emptyTitle: { color: theme.colors.text, fontSize: 18, fontWeight: "700", marginBottom: 6 },
-  emptyText: { color: theme.colors.mutedText, lineHeight: 20, marginBottom: 14 },
-  button: { backgroundColor: theme.colors.primary, borderRadius: theme.radius.sm, paddingVertical: 14, alignItems: "center" },
-  buttonText: { color: theme.colors.primaryText, fontWeight: "700" },
+  emptyTitle: { color: P.text, fontSize: 18, fontWeight: "700", marginBottom: 6 },
+  emptyText: { color: P.mutedText, lineHeight: 20, marginBottom: 14 },
+  button: { backgroundColor: P.primary, borderRadius: theme.radius.sm, paddingVertical: 14, alignItems: "center" },
+  buttonText: { color: P.primaryText, fontWeight: "700" },
   card: {
-    backgroundColor: theme.colors.surface,
+    backgroundColor: P.surface,
     borderRadius: theme.radius.lg,
     padding: theme.spacing.md,
     borderWidth: 1,
-    borderColor: theme.colors.border,
+    borderColor: P.border,
     marginBottom: theme.spacing.md,
   },
-  cardTitle: { fontSize: 18, fontWeight: "700", color: theme.colors.text, marginBottom: 6 },
-  cardMeta: { color: theme.colors.mutedText, marginBottom: 2 },
-  progress: { color: theme.colors.primary, fontWeight: "700", marginTop: 8 },
+  cardTitle: { fontSize: 18, fontWeight: "700", color: P.text, marginBottom: 6 },
+  cardMeta: { color: P.mutedText, marginBottom: 2 },
+  progress: { color: P.primary, fontWeight: "700", marginTop: 8 },
   actions: { flexDirection: "row", gap: 10, marginTop: 12 },
   smallBtn: { paddingVertical: 10, paddingHorizontal: 14, borderRadius: 10 },
-  openBtn: { backgroundColor: theme.colors.primary },
-  openBtnText: { color: theme.colors.primaryText, fontWeight: "700" },
-  deleteBtn: { backgroundColor: theme.colors.surfaceAlt, borderWidth: 1, borderColor: theme.colors.border },
-  deleteBtnText: { color: theme.colors.danger, fontWeight: "700" },
+  openBtn: { backgroundColor: P.primary },
+  openBtnText: { color: P.primaryText, fontWeight: "700" },
+  deleteBtn: { backgroundColor: P.surfaceAlt, borderWidth: 1, borderColor: P.border },
+  deleteBtnText: { color: P.danger, fontWeight: "700" },
 });

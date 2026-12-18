@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { theme, commonStyles } from "../../theme/theme";
+import { theme } from "../../theme/theme";
+import { paletteDustyBlue as P } from "../../theme/colors";
 import { getRouteById } from "../../lib/routeMatching";
 import { formatDateRu } from "../../lib/date";
 import { getProjectById, makeProjectId, upsertProject } from "../../lib/projectsStorage";
@@ -98,9 +99,9 @@ export default function RouteDetailsScreen() {
   if (!route) {
     return (
       <SafeAreaView style={styles.safe} edges={["bottom"]}>
-        <View style={commonStyles.screen}>
-          <Text style={commonStyles.title}>Маршрут не найден</Text>
-          <Text style={commonStyles.subtitle}>Вернитесь на главный экран и выберите другой маршрут.</Text>
+        <View style={styles.screen}>
+          <Text style={styles.title}>Маршрут не найден</Text>
+          <Text style={styles.subtitle}>Вернитесь на главный экран и выберите другой маршрут.</Text>
         </View>
       </SafeAreaView>
     );
@@ -110,10 +111,11 @@ export default function RouteDetailsScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["bottom"]}>
-      <ScrollView style={commonStyles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <Stack.Screen options={{ headerStyle: { backgroundColor: P.surface }, headerTintColor: P.text }} />
+      <ScrollView style={styles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <Text style={styles.kicker}>ГОТОВЫЙ МАРШРУТ</Text>
-        <Text style={commonStyles.title}>{route.title}</Text>
-        <Text style={commonStyles.subtitle}>{route.summary}</Text>
+        <Text style={styles.title}>{route.title}</Text>
+        <Text style={styles.subtitle}>{route.summary}</Text>
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Параметры путешествия</Text>
@@ -177,61 +179,64 @@ function InfoRow({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: theme.colors.background },
+  safe: { flex: 1, backgroundColor: P.background },
+  screen: { flex: 1, backgroundColor: P.background, paddingHorizontal: theme.spacing.md, paddingTop: theme.spacing.lg },
   content: { paddingBottom: 40 },
-  kicker: { color: theme.colors.primary, fontWeight: "800", fontSize: 12, letterSpacing: 1.5, marginBottom: 8 },
+  kicker: { color: P.primary, fontWeight: "800", fontSize: 12, letterSpacing: 1.5, marginBottom: 8 },
+  title: { fontSize: 30, fontWeight: "800", color: P.text, marginBottom: 6 },
+  subtitle: { fontSize: 15, color: P.mutedText, marginBottom: theme.spacing.lg, lineHeight: 21 },
   card: {
-    backgroundColor: theme.colors.surface,
+    backgroundColor: P.surface,
     borderRadius: theme.radius.lg,
     padding: theme.spacing.md,
     borderWidth: 1,
-    borderColor: theme.colors.border,
+    borderColor: P.border,
     marginBottom: theme.spacing.md,
   },
-  cardTitle: { fontSize: 18, fontWeight: "700", color: theme.colors.text, marginBottom: 10 },
+  cardTitle: { fontSize: 18, fontWeight: "700", color: P.text, marginBottom: 10 },
   infoRow: { flexDirection: "row", justifyContent: "space-between", gap: 12, paddingVertical: 6 },
-  infoLabel: { color: theme.colors.mutedText, flex: 1 },
-  infoValue: { color: theme.colors.text, fontWeight: "600", flex: 1, textAlign: "right" },
-  progressText: { color: theme.colors.primary, fontWeight: "600", marginBottom: 10 },
+  infoLabel: { color: P.mutedText, flex: 1 },
+  infoValue: { color: P.text, fontWeight: "600", flex: 1, textAlign: "right" },
+  progressText: { color: P.primary, fontWeight: "600", marginBottom: 10 },
   stop: {
     borderWidth: 1,
-    borderColor: theme.colors.border,
+    borderColor: P.border,
     borderRadius: theme.radius.md,
     padding: 12,
     marginBottom: 10,
-    backgroundColor: theme.colors.surfaceAlt,
+    backgroundColor: P.surfaceAlt,
   },
-  stopChecked: { borderColor: theme.colors.primary, backgroundColor: theme.colors.accent },
+  stopChecked: { borderColor: P.primary, backgroundColor: P.accent },
   stopHeader: { flexDirection: "row", gap: 10, alignItems: "flex-start" },
   checkbox: {
     width: 24,
     height: 24,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: theme.colors.border,
-    backgroundColor: theme.colors.surface,
+    borderColor: P.border,
+    backgroundColor: P.surface,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 2,
   },
-  checkboxChecked: { backgroundColor: theme.colors.primary, borderColor: theme.colors.primary },
-  checkboxText: { color: theme.colors.primaryText, fontWeight: "800", fontSize: 13 },
-  stopIndex: { color: theme.colors.mutedText, fontSize: 12, marginBottom: 2 },
-  stopName: { color: theme.colors.text, fontSize: 16, fontWeight: "700", marginBottom: 6 },
-  stopDesc: { color: theme.colors.text, lineHeight: 20 },
-  stopTip: { color: theme.colors.mutedText, marginTop: 6, lineHeight: 19, fontStyle: "italic" },
-  label: { fontSize: 14, fontWeight: "600", color: theme.colors.text, marginBottom: 6 },
+  checkboxChecked: { backgroundColor: P.primary, borderColor: P.primary },
+  checkboxText: { color: P.primaryText, fontWeight: "800", fontSize: 13 },
+  stopIndex: { color: P.mutedText, fontSize: 12, marginBottom: 2 },
+  stopName: { color: P.text, fontSize: 16, fontWeight: "700", marginBottom: 6 },
+  stopDesc: { color: P.text, lineHeight: 20 },
+  stopTip: { color: P.mutedText, marginTop: 6, lineHeight: 19, fontStyle: "italic" },
+  label: { fontSize: 14, fontWeight: "600", color: P.text, marginBottom: 6 },
   input: {
-    backgroundColor: theme.colors.surfaceAlt,
+    backgroundColor: P.surfaceAlt,
     borderWidth: 1,
-    borderColor: theme.colors.border,
+    borderColor: P.border,
     borderRadius: theme.radius.sm,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    color: theme.colors.text,
+    color: P.text,
     marginBottom: 12,
   },
-  button: { backgroundColor: theme.colors.primary, borderRadius: theme.radius.sm, paddingVertical: 14, alignItems: "center" },
+  button: { backgroundColor: P.primary, borderRadius: theme.radius.sm, paddingVertical: 14, alignItems: "center" },
   buttonDisabled: { opacity: 0.7 },
-  buttonText: { color: theme.colors.primaryText, fontSize: 16, fontWeight: "700" },
+  buttonText: { color: P.primaryText, fontSize: 16, fontWeight: "700" },
 });

@@ -1,0 +1,168 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant A — Editorial Colorways</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#eceae6;color:#2a2a28;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.top{padding:20px 24px;border-bottom:1px solid #d8d6d0;background:#f6f4f0}
+.top a{color:#5f7a6a;text-decoration:none;font-weight:700}
+.top h1{margin:8px 0 4px;font-size:28px;font-family:Georgia,serif}
+.top p{margin:0;color:#666;max-width:980px;line-height:1.55}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:16px 24px 0}
+.swatch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e2dfd8;border-radius:12px;padding:8px 10px;font-size:13px;color:#555}
+.dot{width:18px;height:18px;border-radius:999px;border:1px solid rgba(0,0,0,.08)}
+.board{display:flex;gap:24px;padding:24px;overflow:auto;align-items:flex-start}
+.phone{width:390px;min-width:390px;border-radius:36px;border:10px solid #202322;box-shadow:0 20px 50px rgba(0,0,0,.16);overflow:hidden}
+.status{height:26px;background:#202322}
+.screen{min-height:760px}
+.pad{padding:20px}
+.kicker{font:700 11px/1 system-ui,sans-serif;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:40px;line-height:1.02;margin:0 0 10px;font-weight:700;font-family:Georgia,serif}
+.lead{font:15px/1.6 system-ui,sans-serif;margin:0 0 18px}
+.search{border-radius:14px;padding:14px 16px;font:14px system-ui,sans-serif;margin-bottom:16px;border:1px solid}
+.heroimg{height:220px;border-radius:20px;position:relative;overflow:hidden;margin-bottom:16px;border:1px solid rgba(0,0,0,.06)}
+.heroimg .label{position:absolute;left:16px;bottom:16px;color:#fff;font-family:system-ui,sans-serif}
+.heroimg .label strong{display:block;font-size:24px;font-family:Georgia,serif;margin-bottom:4px}
+.heroimg .label span{font-size:13px;opacity:.95}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chip{padding:9px 12px;border-radius:999px;font:600 12px system-ui,sans-serif;border:1px solid}
+.section{display:flex;justify-content:space-between;align-items:end;margin:18px 0 10px}
+.section h3{margin:0;font-size:24px;font-family:Georgia,serif}
+.section span{font:13px system-ui,sans-serif}
+.card{border-radius:18px;overflow:hidden;margin-bottom:14px;border:1px solid}
+.card .img{height:130px;position:relative}
+.badge{position:absolute;top:12px;left:12px;background:rgba(255,253,248,.94);padding:6px 10px;border-radius:999px;font:700 11px system-ui,sans-serif}
+.card .body{padding:14px}
+.card h4{margin:0 0 6px;font-size:22px;font-family:Georgia,serif}
+.meta{font:12px/1.5 system-ui,sans-serif;margin-bottom:8px}
+.desc{font:14px/1.6 system-ui,sans-serif;margin:0}
+.nav{display:flex;justify-content:space-around;padding:14px 10px;border-top:1px solid;font:12px system-ui,sans-serif}
+.cover{height:260px;position:relative}
+.back{position:absolute;top:16px;left:16px;width:38px;height:38px;border-radius:999px;background:rgba(255,253,248,.92);display:flex;align-items:center;justify-content:center;font:18px system-ui,sans-serif;color:#333}
+.cover .title{position:absolute;left:20px;right:20px;bottom:20px;color:#fff}
+.cover .title .k{font:700 11px system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;opacity:.9;margin-bottom:8px}
+.cover .title h2{font-size:34px;margin:0;color:#fff}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.inf{border-radius:14px;padding:12px 10px;text-align:center;border:1px solid}
+.inf strong{display:block;font:700 15px system-ui,sans-serif}
+.inf span{font:11px system-ui,sans-serif}
+.stop{display:flex;gap:12px;margin-bottom:14px}
+.dotn{width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font:700 12px system-ui,sans-serif;flex:none;border:1px solid}
+.stop h4{margin:0 0 4px;font:700 16px system-ui,sans-serif;font-family:system-ui,sans-serif}
+.stop p{margin:0;font:13px/1.55 system-ui,sans-serif}
+.cta{display:block;margin-top:18px;color:#fff;text-align:center;padding:15px;border-radius:14px;font:700 15px system-ui,sans-serif}
+.prog{height:8px;border-radius:999px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%}
+.row{display:flex;justify-content:space-between;gap:12px}
+.small{font:12px system-ui,sans-serif}
+.noteBox{margin:20px 24px 28px;background:#fff;border:1px solid #e2dfd8;border-radius:16px;padding:16px 18px;max-width:1100px}
+.noteBox h3{margin:0 0 8px;font-size:16px} .noteBox ul{margin:0;padding-left:18px;color:#555;line-height:1.7}
+/* Palette 1: Sage */
+.p1{background:#F5F6F1; color:#2A2E28}
+.p1 .kicker,.p1 .section span,.p1 .nav .on{color:#5E7A63}
+.p1 .lead,.p1 .meta,.p1 .stop p,.p1 .small,.p1 .inf span{color:#6D766C}
+.p1 .search{background:#FCFCFA;border-color:#DDE3D8;color:#7A8478}
+.p1 .heroimg{background:linear-gradient(180deg,rgba(40,45,38,.05),rgba(40,45,38,.45)),linear-gradient(135deg,#9CAF97,#D8D8C8)}
+.p1 .chip{background:#EDF1E8;border-color:#D9E2D4;color:#5B6558}
+.p1 .chip.active{background:#5E7A63;color:#fff;border-color:#5E7A63}
+.p1 .card,.p1 .inf{background:#FCFCFA;border-color:#DEE4D9}
+.p1 .card .img{background:linear-gradient(135deg,#A8B9A2,#DDDACA)}
+.p1 .badge{color:#5A6A5B}
+.p1 .desc{color:#50584F}
+.p1 .nav{border-color:#DEE4D9;background:#FAFAF7;color:#7A8478}
+/* Palette 2: Dusty Blue */
+.p2{background:#F3F6F8;color:#273036}
+.p2 .kicker,.p2 .section span,.p2 .nav .on{color:#6A8698}
+.p2 .lead,.p2 .meta,.p2 .stop p,.p2 .small,.p2 .inf span,.p2 .subtle{color:#6E7A82}
+.p2 .cover{background:linear-gradient(180deg,rgba(35,45,52,.05),rgba(35,45,52,.5)),linear-gradient(135deg,#8FA7B6,#D6D7CE)}
+.p2 .inf{background:#FAFCFD;border-color:#D8E3E8}
+.p2 .inf strong{color:#273036}
+.p2 .quoteLine{padding:16px 0;border-top:1px solid #D8E3E8;border-bottom:1px solid #D8E3E8;margin:16px 0}
+.p2 .quoteLine p{margin:0;font-size:22px;line-height:1.35;font-family:Georgia,serif}
+.p2 .quoteLine small{display:block;margin-top:8px;font:13px system-ui,sans-serif;color:#6E7A82}
+.p2 .dotn{background:#EDF3F6;border-color:#CFDCE4;color:#6A8698}
+.p2 .cta{background:#6A8698}
+/* Palette 3: Blush Sand */
+.p3{background:#F8F4F1;color:#332C2A}
+.p3 .kicker,.p3 .section span,.p3 .nav .on{color:#A07C74}
+.p3 .lead,.p3 .meta,.p3 .small{color:#766D6A}
+.p3 .card,.p3 .inf{background:#FFFCFA;border-color:#E8DDD8}
+.p3 .desc{color:#5A514F}
+.p3 .prog{background:#EAE0DB}
+.p3 .prog i{background:linear-gradient(90deg,#B08A82,#D2B7A8)}
+.p3 .cta{background:#A07C74}
+.p3 .nav{border-color:#E8DDD8;background:#FCF8F6;color:#7E7572}
+.p3 .badge2{background:#F3EAE6;color:#8A6A63;padding:7px 10px;border-radius:999px;font:800 12px system-ui,sans-serif}
+</style>
+</head>
+<body>
+  <div class="top">
+    <a href="./index.html">← Все варианты</a>
+    <h1>Вариант A — Heritage Editorial (цветовые схемы)</h1>
+    <p>Тот же вариант A, но с мягкими цветовыми схемами. При переходе на следующий экран цветовая схема меняется и не повторяется: Главная → Маршрут → Проекты.</p>
+  </div>
+  <div class="legend">
+    <div class="swatch"><span class="dot" style="background:#5E7A63"></span>Экран 1: Sage / тёплая бумага</div>
+    <div class="swatch"><span class="dot" style="background:#6A8698"></span>Экран 2: Dusty Blue / лён</div>
+    <div class="swatch"><span class="dot" style="background:#A07C74"></span>Экран 3: Blush Sand / пудра</div>
+  </div>
+
+  <div class="board">
+    <!-- Screen 1 Sage -->
+    <div class="phone"><div class="status"></div><div class="screen p1">
+      <div class="pad">
+        <div class="kicker">Discover Belarus</div>
+        <h2>Маршруты, которые хочется проехать</h2>
+        <p class="lead">Готовые поездки по Беларуси: замки, старые города и природа — с понятным планом по дням.</p>
+        <div class="search">Куда поедем?  Например: Минск → Брест</div>
+        <div class="heroimg"><div class="label"><span>Маршрут недели</span><strong>Замки и легенды</strong><span>Несвиж · Мир · Брест • 2 дня</span></div></div>
+        <div class="chips"><div class="chip active">Замки</div><div class="chip">История</div><div class="chip">Природа</div><div class="chip">На выходные</div></div>
+        <div class="section"><h3>Подборки</h3><span>5 маршрутов</span></div>
+        <div class="card"><div class="img"><div class="badge">2 дня · 470 км</div></div><div class="body"><h4>Минск — Брест</h4><div class="meta">Замки • авто/автобус • 4 остановки</div><p class="desc">Через Несвиж и Мир к Брестской крепости. Спокойный темп, много истории.</p></div></div>
+        <div class="card"><div class="img" style="background:linear-gradient(135deg,#B5C3AE,#E1DDD0)"><div class="badge">2 дня · 280 км</div></div><div class="body"><h4>Минск — Гродно</h4><div class="meta">История • авто/поезд • 4 остановки</div><p class="desc">Лида, Новогрудок и вечерний Гродно — для прогулок по старым улицам.</p></div></div>
+      </div>
+      <div class="nav"><div class="on">Главная</div><div>Маршруты</div><div>Проекты</div><div>Профиль</div></div>
+    </div></div>
+
+    <!-- Screen 2 Dusty Blue -->
+    <div class="phone"><div class="status"></div><div class="screen p2">
+      <div class="cover"><div class="back">←</div><div class="title"><div class="k">Готовый маршрут</div><h2>Минск — Брест: замки и легенды</h2></div></div>
+      <div class="pad" style="padding-top:16px">
+        <div class="info"><div class="inf"><strong>2 дня</strong><span>длительность</span></div><div class="inf"><strong>470 км</strong><span>примерно</span></div><div class="inf"><strong>4 места</strong><span>остановки</span></div></div>
+        <p class="lead" style="margin-bottom:0">Классический маршрут по западной Беларуси: Несвиж и Мир по пути к Брестской крепости.</p>
+        <div class="quoteLine"><p>«Удобно совместить Несвиж и Мир в один день, а в Брест приехать уже с ощущением дороги».</p><small>Совет по маршруту • демо</small></div>
+        <div class="section" style="margin-top:0"><h3>План поездки</h3><span>таймлайн</span></div>
+        <div class="stop"><div class="dotn">1</div><div><h4>Несвижский замок</h4><p>Несвиж • Закладывайте 2–3 часа на замок и парк.</p></div></div>
+        <div class="stop"><div class="dotn">2</div><div><h4>Мирский замок</h4><p>Мир • Удобно совместить с Несвижем в один день.</p></div></div>
+        <div class="stop"><div class="dotn">3</div><div><h4>Дворец Сапегов</h4><p>Ружаны • Хорошая остановка по дороге на Брест.</p></div></div>
+        <div class="stop"><div class="dotn">4</div><div><h4>Брестская крепость</h4><p>Брест • Лучше приходить утром.</p></div></div>
+        <a class="cta">Сохранить как проект</a>
+      </div>
+    </div></div>
+
+    <!-- Screen 3 Blush Sand -->
+    <div class="phone"><div class="status"></div><div class="screen p3">
+      <div class="pad">
+        <div class="kicker">Мои путешествия</div>
+        <h2 style="font-size:36px">Проекты</h2>
+        <p class="lead">Сохранённые маршруты, чтобы вернуться к поездке в любой момент.</p>
+        <div class="card"><div class="body"><div class="row"><div><h4 style="margin-bottom:4px">Брест на выходные</h4><div class="meta" style="margin-bottom:0">Минск → Брест • 18–19 мая</div></div><div class="badge2">50%</div></div><div class="prog"><i style="width:50%"></i></div><p class="desc" style="margin-top:10px">Отмечено 2 из 4 остановок. Следующая: Ружаны.</p></div></div>
+        <div class="card"><div class="body"><div class="row"><div><h4 style="margin-bottom:4px">Гродно неспешно</h4><div class="meta" style="margin-bottom:0">Минск → Гродно • 7–8 июня</div></div><div class="badge2">25%</div></div><div class="prog"><i style="width:25%"></i></div><p class="desc" style="margin-top:10px">Отмечена 1 из 4 остановок. Следующая: Новогрудок.</p></div></div>
+        <div class="card" style="background:#F6F0EC"><div class="body"><h4>Собрать новый маршрут</h4><p class="desc">Выберите города, тему и даты — приложение подберёт готовый план.</p><a class="cta" style="margin-top:14px">Открыть подбор</a></div></div>
+      </div>
+      <div class="nav"><div>Главная</div><div>Маршруты</div><div class="on">Проекты</div><div>Профиль</div></div>
+    </div></div>
+  </div>
+
+  <div class="noteBox">
+    <h3>Дополнительные мягкие наборы (можно применить тем же принципом «каждый экран — свой цвет»)</h3>
+    <ul>
+      <li><strong>Набор 1 (показан):</strong> Sage #5E7A63 / Dusty Blue #6A8698 / Blush Sand #A07C74.</li>
+      <li><strong>Набор 2:</strong> Moss #6F8C72 / Lavender Grey #8A86A3 / Peach Clay #C89B84.</li>
+      <li><strong>Набор 3:</strong> Sea Glass #7FA7A0 / Oat Milk #B9A88F / Soft Plum #9A7F95.</li>
+      <li><strong>Правило:</strong> 1 экран = 1 доминирующий акцент + свой тёплый/холодный нейтральный фон; акценты не повторяются между экранами.</li>
+    </ul>
+  </div>
+</body>
+</html>

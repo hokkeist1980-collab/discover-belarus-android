@@ -126,6 +126,9 @@ export default function RouteBuilderScreen() {
         <Text style={styles.noteText}>
           Приложение подберёт готовый маршрут с остановками. В маршруте можно отметить посещённые места и сохранить поездку как проект.
         </Text>
+        <Pressable style={styles.prototypeLink} onPress={() => router.push("/prototype-b")}>
+          <Text style={styles.prototypeLinkText}>Открыть прототип варианта B (без APK)</Text>
+        </Pressable>
       </View>
     </ScrollView>
   );
@@ -160,4 +163,6 @@ const styles = StyleSheet.create({
   },
   noteTitle: { color: theme.colors.text, fontWeight: "700", marginBottom: 4 },
   noteText: { color: theme.colors.mutedText, lineHeight: 20 },
+  prototypeLink: { marginTop: 12, paddingVertical: 10 },
+  prototypeLinkText: { color: theme.colors.primary, fontWeight: "700" },
 });
